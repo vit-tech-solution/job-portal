@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - CareerConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.9rem;
+        }
+        
+        section {
+            padding: 30px 0;
+        }
+        
+        .section-title {
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            color: #1e293b;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #10b981;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #2563eb;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Profile Layout */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 3fr;
+            gap: 25px;
+        }
+        
+        /* Profile Sidebar */
+        .profile-sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            border: 3px solid #e2e8f0;
+        }
+        
+        .profile-name {
+            font-size: 1.4rem;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .profile-title {
+            color: #64748b;
+            margin-bottom: 15px;
+        }
+        
+        .profile-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2563eb;
+        }
+        
+        .stat-label {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+        
+        .profile-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Profile Content */
+        .profile-content {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .profile-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        /* About Section */
+        .about-text {
+            color: #64748b;
+            line-height: 1.8;
+        }
+        
+        .about-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2563eb;
+        }
+        
+        .detail-content h4 {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .detail-content p {
+            color: #1e293b;
+            font-weight: 500;
+        }
+        
+        /* Experience Section */
+        .experience-item, .education-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .experience-item:last-child, .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .exp-header, .edu-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .exp-title, .edu-title {
+            font-size: 1.1rem;
+            color: #1e293b;
+            font-weight: 600;
+        }
+        
+        .exp-company, .edu-institution {
+            font-size: 1rem;
+            color: #2563eb;
+            margin-bottom: 8px;
+        }
+        
+        .exp-dates, .edu-dates {
+            color: #64748b;
+            font-size: 0.9rem;
+        }
+        
+        .exp-description, .edu-description {
+            color: #64748b;
+            margin-top: 10px;
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .skill-tag {
+            background-color: #dbeafe;
+            color: #2563eb;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Resume Section */
+        .resume-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        /* Applications Section */
+        .application-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .application-item:last-child {
+            border-bottom: none;
+        }
+        
+        .app-info h4 {
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+        
+        .app-company {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .app-status {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .status-review {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status-interview {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+        
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #ef4444;
+        }
+        
+        .status-offer {
+            background-color: #dcfce7;
+            color: #16a34a;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-sidebar {
+                order: 2;
+            }
+            
+            .profile-content {
+                order: 1;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 8px 8px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .about-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .exp-header, .edu-header {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .application-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .app-actions {
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Career<span>Connect</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Jobs</a></li>
+                    <li><a href="#">Companies</a></li>
+                    <li><a href="#">Career Advice</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline"><i class="fas fa-bell"></i></a>
+                <a href="#" class="btn">Dashboard</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Content -->
+    <section>
+        <div class="container">
+            <div class="profile-layout">
+                <!-- Profile Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-header">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Profile Avatar" class="profile-avatar">
+                        <h2 class="profile-name">Michael Chen</h2>
+                        <p class="profile-title">Senior Frontend Developer</p>
+                        <div class="btn">Edit Profile</div>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <div class="stat-number">24</div>
+                            <div class="stat-label">Applied</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">Interviews</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">89%</div>
+                            <div class="stat-label">Profile Score</div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-actions">
+                        <a href="#" class="btn"><i class="fas fa-file-alt"></i> Update Resume</a>
+                        <a href="#" class="btn btn-outline"><i class="fas fa-share-alt"></i> Share Profile</a>
+                        <a href="#" class="btn btn-outline"><i class="fas fa-download"></i> Download CV</a>
+                    </div>
+                </div>
+                
+                <!-- Profile Content -->
+                <div class="profile-content">
+                    <!-- About Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">About Me</h3>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                        </div>
+                        <p class="about-text">Passionate frontend developer with 5+ years of experience creating responsive and user-friendly web applications. Specialized in React, Vue.js, and modern JavaScript frameworks. Focused on writing clean, maintainable code and creating exceptional user experiences.</p>
+                        
+                        <div class="about-details">
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>Email</h4>
+                                    <p>michael.chen@example.com</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>Phone</h4>
+                                    <p>(555) 123-4567</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>Location</h4>
+                                    <p>San Francisco, CA</p>
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <div class="detail-icon">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="detail-content">
+                                    <h4>Website</h4>
+                                    <p>michaelchen.dev</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Work Experience</h3>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <h4 class="exp-title">Senior Frontend Developer</h4>
+                                <div class="exp-dates">2020 - Present</div>
+                            </div>
+                            <div class="exp-company">TechInnovate Inc.</div>
+                            <p class="exp-description">Lead frontend development for company's flagship product. Implemented responsive designs, optimized performance, and mentored junior developers.</p>
+                        </div>
+                        
+                        <div class="experience-item">
+                            <div class="exp-header">
+                                <h4 class="exp-title">Frontend Developer</h4>
+                                <div class="exp-dates">2018 - 2020</div>
+                            </div>
+                            <div class="exp-company">WebSolutions LLC</div>
+                            <p class="exp-description">Developed and maintained client websites and web applications using React and Vue.js. Collaborated with UX designers to implement responsive interfaces.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Education Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Education</h3>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-plus"></i> Add</button>
+                        </div>
+                        
+                        <div class="education-item">
+                            <div class="edu-header">
+                                <h4 class="edu-title">Bachelor of Science in Computer Science</h4>
+                                <div class="edu-dates">2014 - 2018</div>
+                            </div>
+                            <div class="edu-institution">Stanford University</div>
+                            <p class="edu-description">Graduated with honors. Specialized in web technologies and user interface design.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Skills Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Skills</h3>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-edit"></i> Edit</button>
+                        </div>
+                        
+                        <div class="skills-container">
+                            <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">Vue.js</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">SASS</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">Responsive Design</span>
+                            <span class="skill-tag">UI/UX</span>
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">Webpack</span>
+                            <span class="skill-tag">REST APIs</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Resume Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Resume</h3>
+                        </div>
+                        
+                        <p>Your resume is 85% complete. Add more information to increase your visibility to employers.</p>
+                        
+                        <div class="resume-actions">
+                            <a href="#" class="btn"><i class="fas fa-upload"></i> Upload Resume</a>
+                            <a href="#" class="btn btn-outline"><i class="fas fa-eye"></i> Preview</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Applications Card -->
+                    <div class="profile-card">
+                        <div class="card-header">
+                            <h3 class="section-title">Recent Applications</h3>
+                            <a href="#" class="btn btn-outline btn-sm">View All</a>
+                        </div>
+                        
+                        <div class="application-item">
+                            <div class="app-info">
+                                <h4>Senior React Developer</h4>
+                                <div class="app-company">TechCorp International</div>
+                                <span class="app-status status-interview">Interview Scheduled</span>
+                            </div>
+                            <div class="app-actions">
+                                <button class="btn btn-outline btn-sm">View</button>
+                            </div>
+                        </div>
+                        
+                        <div class="application-item">
+                            <div class="app-info">
+                                <h4>Frontend Engineer</h4>
+                                <div class="app-company">InnovateSoft</div>
+                                <span class="app-status status-review">Under Review</span>
+                            </div>
+                            <div class="app-actions">
+                                <button class="btn btn-outline btn-sm">View</button>
+                            </div>
+                        </div>
+                        
+                        <div class="application-item">
+                            <div class="app-info">
+                                <h4>UI/UX Developer</h4>
+                                <div class="app-company">DesignHub</div>
+                                <span class="app-status status-offer">Offer Received</span>
+                            </div>
+                            <div class="app-actions">
+                                <button class="btn btn-outline btn-sm">View</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CareerConnect</h3>
+                    <p>Connecting talent with opportunity through our innovative job placement platform.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Job Seekers</h3>
+                    <ul>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Create Resume</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                        <li><a href="#">Career Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Application Tips</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                        <li><a href="#">Interview Prep</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 500</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@careerconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CareerConnect. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate profile completeness progress
+            const profileScore = document.querySelector('.stat-number:last-child');
+            let score = 89;
+            
+            // Edit profile button
+            const editProfileBtn = document.querySelector('.profile-header .btn');
+            editProfileBtn.addEventListener('click', function() {
+                alert('Edit profile page would open here.');
+                // Simulate increasing profile score
+                if (score < 100) {
+                    score += 2;
+                    profileScore.textContent = `${score}%`;
+                }
+            });
+            
+            // Skill tags animation
+            const skillTags = document.querySelectorAll('.skill-tag');
+            skillTags.forEach(tag => {
+                tag.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            });
+            
+            // Application status hover effect
+            const statusItems = document.querySelectorAll('.app-status');
+            statusItems.forEach(status => {
+                status.addEventListener('mouseenter', function() {
+                    this.style.opacity = '0.8';
+                });
+                status.addEventListener('mouseleave', function() {
+                    this.style.opacity = '1';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

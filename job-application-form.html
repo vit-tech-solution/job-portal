@@ -1,0 +1,716 @@
+<script>
+    if(true){
+        window.location.assign("login.html");
+    }
+</script>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply for Senior Frontend Developer - CareerConnect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #2563eb;
+            color: #2563eb;
+        }
+        
+        .btn-outline:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+        
+        section {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            color: #1e293b;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #2563eb;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: #10b981;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #334155;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        nav ul li a:hover {
+            color: #2563eb;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: #f1f5f9;
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+        
+        .breadcrumb a {
+            color: #64748b;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            color: #2563eb;
+        }
+        
+        /* Application Header */
+        .application-header {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .job-title {
+            font-size: 1.6rem;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+        
+        .company-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .company-logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            background-color: #dbeafe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #2563eb;
+        }
+        
+        .company-name {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+        
+        /* Application Form */
+        .application-form {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .form-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .form-section-title {
+            font-size: 1.3rem;
+            color: #1e293b;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: #2563eb;
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .form-hint {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-top: 5px;
+        }
+        
+        .form-required::after {
+            content: "*";
+            color: #ef4444;
+            margin-left: 4px;
+        }
+        
+        .file-upload {
+            border: 2px dashed #e2e8f0;
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            background-color: #f8fafc;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .file-upload:hover {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+        
+        .file-upload-icon {
+            font-size: 2.5rem;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+        
+        .file-input {
+            display: none;
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1e293b;
+            color: white;
+            padding: 50px 0 25px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #f8fafc;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-column ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 25px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 8px 8px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .application-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Career<span>Connect</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Jobs</a></li>
+                    <li><a href="#">Profile</a></li>
+                    <li><a href="#">Applications</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline">Job Alerts</a>
+                <a href="#" class="btn">My Profile</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <div class="container">
+            <a href="#">Home</a> > <a href="#">Jobs</a> > <a href="#">Technology</a> > Senior Frontend Developer > Apply Now
+        </div>
+    </div>
+
+    <!-- Application Content -->
+    <section>
+        <div class="container">
+            <!-- Application Header -->
+            <div class="application-header">
+                <div>
+                    <h2 class="job-title">Senior Frontend Developer</h2>
+                    <div class="company-info">
+                        <div class="company-logo">
+                            <i class="fas fa-building"></i>
+                        </div>
+                        <div class="company-name">TechInnovate Inc.</div>
+                    </div>
+                </div>
+                <div class="job-type">Full-time</div>
+            </div>
+            
+            <!-- Application Form -->
+            <form id="jobApplicationForm" class="application-form">
+                <!-- Personal Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Personal Information</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label form-required">First Name</label>
+                            <input type="text" class="form-input" placeholder="Your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label form-required">Last Name</label>
+                            <input type="text" class="form-input" placeholder="Your last name" required>
+                        </div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label form-required">Email Address</label>
+                            <input type="email" class="form-input" placeholder="your.email@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label form-required">Phone Number</label>
+                            <input type="tel" class="form-input" placeholder="(123) 456-7890" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-input" placeholder="Street address">
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label">City</label>
+                            <input type="text" class="form-input" placeholder="Your city">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">State/Province</label>
+                            <input type="text" class="form-input" placeholder="State or province">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">ZIP/Postal Code</label>
+                            <input type="text" class="form-input" placeholder="ZIP or postal code">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Professional Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Professional Information</h3>
+                    <div class="form-group">
+                        <label class="form-label form-required">Current Job Title</label>
+                        <input type="text" class="form-input" placeholder="e.g. Frontend Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Current Company</label>
+                        <input type="text" class="form-input" placeholder="Your current company">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label form-required">Years of Experience</label>
+                        <select class="form-select" required>
+                            <option value="">Select experience level</option>
+                            <option value="0-2">0-2 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="6-10">6-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Highest Education</label>
+                        <select class="form-select">
+                            <option value="">Select highest degree</option>
+                            <option value="high-school">High School</option>
+                            <option value="associate">Associate Degree</option>
+                            <option value="bachelor">Bachelor's Degree</option>
+                            <option value="master">Master's Degree</option>
+                            <option value="phd">PhD</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <!-- Resume & Cover Letter -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Resume & Cover Letter</h3>
+                    <div class="form-group">
+                        <label class="form-label form-required">Upload Resume</label>
+                        <div class="file-upload" id="resumeUpload">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <p>Click to upload your resume</p>
+                            <p class="form-hint">PDF, DOC or DOCX (Max: 5MB)</p>
+                            <input type="file" class="file-input" id="resumeFile" accept=".pdf,.doc,.docx">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Upload Cover Letter (Optional)</label>
+                        <div class="file-upload" id="coverLetterUpload">
+                            <div class="file-upload-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <p>Click to upload your cover letter</p>
+                            <p class="form-hint">PDF, DOC or DOCX (Max: 5MB)</p>
+                            <input type="file" class="file-input" id="coverLetterFile" accept=".pdf,.doc,.docx">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Or write a brief cover letter</label>
+                        <textarea class="form-textarea" placeholder="Tell the employer why you are a good fit for this position..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Portfolio & Links -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Portfolio & Links</h3>
+                    <div class="form-group">
+                        <label class="form-label">LinkedIn Profile</label>
+                        <input type="url" class="form-input" placeholder="https://linkedin.com/in/yourprofile">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">GitHub Profile</label>
+                        <input type="url" class="form-input" placeholder="https://github.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Personal Website/Portfolio</label>
+                        <input type="url" class="form-input" placeholder="https://yourwebsite.com">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Other Links</label>
+                        <textarea class="form-textarea" placeholder="Any other relevant links..."></textarea>
+                    </div>
+                </div>
+                
+                <!-- Questions -->
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Questions</h3>
+                    <div class="form-group">
+                        <label class="form-label">How did you hear about this position?</label>
+                        <select class="form-select">
+                            <option value="">Select an option</option>
+                            <option value="careerconnect">CareerConnect</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="company-website">Company Website</option>
+                            <option value="referral">Employee Referral</option>
+                            <option value="job-fair">Job Fair</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">When are you available to start?</label>
+                        <input type="text" class="form-input" placeholder="e.g. Immediately, 2 weeks, 1 month">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">What is your expected salary?</label>
+                        <input type="text" class="form-input" placeholder="e.g. $90,000 - $110,000">
+                    </div>
+                </div>
+                
+                <!-- Agreements -->
+                <div class="form-section">
+                    <div class="form-group">
+                        <label class="form-checkbox">
+                            <input type="checkbox" required>
+                            <span>I confirm that the information provided is accurate and complete</span>
+                        </label>
+                        <label class="form-checkbox">
+                            <input type="checkbox" required>
+                            <span>I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></span>
+                        </label>
+                        <label class="form-checkbox">
+                            <input type="checkbox">
+                            <span>Send me job alerts for similar positions</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline">Save for Later</button>
+                    <button type="submit" class="btn">Submit Application</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>CareerConnect</h3>
+                    <p>Connecting talent with opportunity through our innovative job placement platform.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>For Job Seekers</h3>
+                    <ul>
+                        <li><a href="#">Browse Jobs</a></li>
+                        <li><a href="#">Create Resume</a></li>
+                        <li><a href="#">Job Alerts</a></li>
+                        <li><a href="#">Career Advice</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Application Tips</a></li>
+                        <li><a href="#">Resume Builder</a></li>
+                        <li><a href="#">Interview Prep</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Business Ave, Suite 500</li>
+                        <li><i class="fas fa-phone"></i> (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> support@careerconnect.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 CareerConnect. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Handle form submission
+            const jobApplicationForm = document.getElementById('jobApplicationForm');
+            jobApplicationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Application submitted successfully!');
+                // In a real application, you would submit the form data to a server
+            });
+            
+            // File upload functionality
+            const resumeUpload = document.getElementById('resumeUpload');
+            const resumeFile = document.getElementById('resumeFile');
+            const coverLetterUpload = document.getElementById('coverLetterUpload');
+            const coverLetterFile = document.getElementById('coverLetterFile');
+            
+            resumeUpload.addEventListener('click', function() {
+                resumeFile.click();
+            });
+            
+            resumeFile.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    resumeUpload.innerHTML = `
+                        <div class="file-upload-icon">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                        </div>
+                        <p>${this.files[0].name}</p>
+                        <p class="form-hint">Click to change file</p>
+                    `;
+                    resumeUpload.addEventListener('click', function() {
+                        resumeFile.click();
+                    });
+                }
+            });
+            
+            coverLetterUpload.addEventListener('click', function() {
+                coverLetterFile.click();
+            });
+            
+            coverLetterFile.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    coverLetterUpload.innerHTML = `
+                        <div class="file-upload-icon">
+                            <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                        </div>
+                        <p>${this.files[0].name}</p>
+                        <p class="form-hint">Click to change file</p>
+                    `;
+                    coverLetterUpload.addEventListener('click', function() {
+                        coverLetterFile.click();
+                    });
+                }
+            });
+            
+            // Save for later functionality
+            const saveBtn = document.querySelector('button[type="button"]');
+            saveBtn.addEventListener('click', function() {
+                alert('Application saved as draft!');
+            });
+        });
+    </script>
+</body>
+</html>
